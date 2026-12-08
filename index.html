@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aariv Patel - Open Source Builder Portfolio</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; background: #0f172a; color: #f8fafc; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+  input, select { padding: 8px 10px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; }
+  .out { font-size: 20px; font-weight: 700; color: #38bdf8; margin-top: 12px; }
+</style>
+</head>
+<body>
+  <h1>Aariv Patel - Open Source Builder</h1>
+  <div class="card">
+    <h2>Quick Physics Unit Converter</h2>
+    <input id="val" type="number" value="100" step="any" />
+    <select id="mode">
+      <option value="mm_in">mm to inches</option>
+      <option value="hz_nm">Frequency (THz) to Wavelength (nm)</option>
+      <option value="c_k">Celsius to Kelvin</option>
+    </select>
+    <div id="out" class="out"></div>
+  </div>
+  <script>
+    const val = document.getElementById('val');
+    const mode = document.getElementById('mode');
+    const out = document.getElementById('out');
+    function update() {
+      const x = parseFloat(val.value) || 0;
+      if (mode.value === 'mm_in') out.textContent = (x / 25.4).toFixed(4) + ' in';
+      else if (mode.value === 'hz_nm') out.textContent = x > 0 ? (299792.458 / x).toFixed(2) + ' nm' : 'Enter > 0';
+      else out.textContent = (x + 273.15).toFixed(2) + ' K';
+    }
+    val.addEventListener('input', update);
+    mode.addEventListener('change', update);
+    update();
+  </script>
+</body>
+</html>
